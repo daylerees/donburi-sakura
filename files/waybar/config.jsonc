@@ -1,0 +1,38 @@
+// Status bar. Modules: https://github.com/Alexays/Waybar/wiki
+{
+  "layer": "top",
+  "height": 38,
+  "margin-top": 12,
+  "margin-left": 16,
+  "margin-right": 16,
+  "modules-left": [
+    "hyprland/workspaces"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "pulseaudio",
+    "network",
+    "battery",
+    "tray"
+  ],
+  "clock": {
+    "format": "{:%H:%M   %a %d %b}"
+  },
+  "pulseaudio": {
+    "format": "vol {volume}%",
+    "format-muted": "muted"
+  },
+  "network": {
+    "format-wifi": "wifi",
+    "format-ethernet": "wired",
+    "format-disconnected": "offline"
+  },
+  "battery": {
+    "format": "bat {capacity}%"
+  },
+  "tray": {
+    "spacing": 8
+  }
+}

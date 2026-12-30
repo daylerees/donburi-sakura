@@ -1,0 +1,73 @@
+# A Donburi package: https://github.com/daylerees/donburi
+format = 1
+
+[package]
+id = "daylerees/donburi-sakura"
+name = "Donburi Sakura"
+version = "1.0.0"
+summary = "Pale pink Hyprland desktop with round corners and a bar in three pieces."
+description = "README.md"
+authors = ["daylerees"]
+license = "MIT"
+repository = "https://github.com/daylerees/donburi-sakura"
+tags = ["light", "pink", "rounded"]
+
+[[package.previews]]
+file = "previews/1.png"
+alt = "A pale pink desktop with two round-cornered terminals and cherry blossoms"
+
+[environment]
+compositor = "hyprland"
+versions = ">=0.55"              # the first version with Lua configs
+files = [{ source = "files/hypr/hyprland.lua", target = "{config}/hypr/hyprland.lua", template = true }]
+
+[components.waybar]
+files = [{ source = "files/waybar", target = "{config}/waybar" }]
+
+[components.mako]
+files = [{ source = "files/mako/config", target = "{config}/mako/config" }]
+
+[components.swaybg]
+start = "session"
+command = ["swaybg", "-m", "fill", "-i", "{data}/backgrounds/donburi-sakura.png"]
+files = [{ source = "files/wallpaper.png", target = "{data}/backgrounds/donburi-sakura.png" }]
+
+[components.fuzzel]
+files = [{ source = "files/fuzzel/fuzzel.ini", target = "{config}/fuzzel/fuzzel.ini" }]
+
+[components.kitty]
+files = [{ source = "files/kitty/kitty.conf", target = "{config}/kitty/kitty.conf" }]
+
+[appearance]
+color-scheme = "light"
+cursor-size = 24
+font = "Inter 11"
+monospace-font = "JetBrains Mono 11"
+palette = { background = "#fdf3f4", surface = "#f7dde2", text = "#432b34", accent = "#b8446a" }
+
+[packages.jetbrains-mono]
+reason = "Font of the terminal"
+names = { arch = ["ttf-jetbrains-mono"], debian = ["fonts-jetbrains-mono"], ubuntu = ["fonts-jetbrains-mono"], fedora = ["jetbrains-mono-fonts"] }
+
+[packages.inter]
+reason = "Font of the bar, launcher and notifications"
+names = { arch = ["inter-font"], debian = ["fonts-inter"], ubuntu = ["fonts-inter"], fedora = ["rsms-inter-fonts"] }
+
+[packages.wireplumber]
+reason = "Volume keys"
+optional = true
+names = { arch = ["wireplumber"], debian = ["wireplumber"], ubuntu = ["wireplumber"], fedora = ["wireplumber"] }
+
+[packages.brightnessctl]
+reason = "Brightness keys of laptops"
+optional = true
+names = { arch = ["brightnessctl"], debian = ["brightnessctl"], ubuntu = ["brightnessctl"], fedora = ["brightnessctl"] }
+
+[local.machine]
+file = "machine.lua"
+description = "Your monitors and keyboard layout."
+default = '''
+-- Run `hyprctl monitors` for names, then for example:
+-- hl.monitor({ output = "DP-1", mode = "2560x1440@144", position = "auto", scale = 1 })
+-- hl.config({ input = { kb_layout = "us" } })
+'''
